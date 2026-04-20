@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Georgia, 'Times New Roman', serif;
+            background: linear-gradient(180deg, #f7f5f2, #ffffff);
+            color: #2b2b2b;
+            line-height: 1.9;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 750px;
+            padding: 70px 22px;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .container.show {
+            opacity: 1;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: normal;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            color: #3a3a3a;
+        }
+
+        p {
+            margin-bottom: 28px;
+            font-size: 18px;
+            opacity: 0;
+            transform: translateY(18px);
+            animation: fadeIn 1s forwards;
+        }
+
+        p:nth-child(n) {
+            animation-delay: calc(var(--i) * 0.25s);
+        }
+
+        .highlight {
+            font-style: italic;
+            font-size: 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer {
+            margin-top: 80px;
+            text-align: center;
+            font-style: italic;
+            opacity: 0.85;
+        }
+
+        /* Intro Screen */
+        .intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 10;
+            cursor: pointer;
+            transition: opacity 1.2s ease;
+        }
+
+        .intro.fade {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .intro-text {
+            font-size: 20px;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        .tap {
+            font-size: 14px;
+            opacity: 0.5;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Intro -->
+<div class="intro" onclick="startExperience()">
+    <div class="intro-text">for you</div>
+    <div class="tap">tap anywhere</div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="museo.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="mainContent">
+    <h1>Hello Cheska,</h1>
+
+    <p style="--i:1">I made this website last week, not because I thought it would fix anything, but because I didn’t know any other way to face what I’ve done. It felt easier to build something than to sit with the weight of it.</p>
+
+    <p style="--i:2">I became the kind of person I once said I’d never be. And the truth is… I did it again. The same bad habit, the same mistake I said I wouldn’t repeat. I wish I could say I tried harder this time, but that wouldn’t be honest. And you deserve honesty.</p>
+
+    <p style="--i:3">None of this is your fault. Not even a little. You didn’t cause it, you didn’t deserve it, and you shouldn’t have had to deal with it. You were just being real, and I’m the one who failed to be better.</p>
+
+    <p style="--i:4">It’s kind of stupid, honestly, making a whole website just to say sorry. But I made it because this mattered to me. You mattered to me.</p>
+
+    <p class="highlight">Losing you didn’t just hurt… it showed me who I failed to become.</p>
+
+    <p style="--i:5">I don’t think I ever said this enough, but you were never just someone in my life. You were someone who made things feel lighter, someone who made me want to be better without even trying.</p>
+
+    <p style="--i:6">I’ll stay true to the promise I told you before. Even if you never see it, I’ll keep it.</p>
+
+    <p style="--i:7">I won’t stop loving you. But I also won’t assume I’ll ever be part of your life again.</p>
+
+    <p style="--i:8">I don’t even understand why I can’t move on… but I never really tried to fight it. Knowing you changed me in ways I can’t ignore.</p>
+
+    <p style="--i:9">I understand if you’ll never give me a chance again. And I won’t wait expecting anything.</p>
+
+    <p style="--i:10">Please don’t wait for me. You deserve someone who can be there fully, right now.</p>
+
+    <p style="--i:11">Thank you… for everything, even the parts that hurt.</p>
+
+    <p style="--i:12">Maybe somewhere in August, I’ll try to invite you out. No pressure, just a simple invitation.</p>
+
+    <p class="footer" id="ending">
+        I love you, Cheska. Please take care of yourself, always.<br><br>
+        And maybe not now, not soon, but in some quiet moment in the future… I hope our paths cross again.
+    </p>
+</div>
+
+<script>
+    function startExperience() {
+        const intro = document.querySelector('.intro');
+        const content = document.getElementById('mainContent');
+        const music = document.getElementById('bgMusic');
+
+        intro.classList.add('fade');
+        content.classList.add('show');
+
+        music.volume = 0;
+        music.play();
+
+        // fade in music
+        let vol = 0;
+        const fadeAudio = setInterval(() => {
+            if (vol < 0.4) {
+                vol += 0.02;
+                music.volume = vol;
+            } else {
+                clearInterval(fadeAudio);
+            }
+        }, 200);
+    }
+
+    // subtle ending fade
+    window.addEventListener('scroll', () => {
+        const ending = document.getElementById('ending');
+        const rect = ending.getBoundingClientRect();
+
+        if (rect.top < window.innerHeight - 100) {
+            ending.style.opacity = '1';
+            ending.style.transition = 'opacity 2s ease';
+        }
+    });
+</script>
+
+</body>
+</html>
